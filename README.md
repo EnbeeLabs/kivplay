@@ -28,9 +28,9 @@ No subscription and no ads.
 
 | App | Works on | Status | Where to get it |
 |:-:|---|---|---|
-| <img src="pictures/windows.svg" alt="" width="48"><br>**Windows** | Windows 10 and 11, 64-bit | ✅ Version 0.1.0 | [Download](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-windows.exe) |
-| <img src="pictures/mac.svg" alt="" width="48"><br>**Mac** | macOS 13 and newer, Apple and Intel chips | ✅ Version 0.1.0 | [Apple chip](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-mac-apple-silicon.zip) · [Intel chip](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-mac-intel.zip) |
-| <img src="pictures/linux.svg" alt="" width="48"><br>**Linux** | 64-bit Intel and AMD computers | ✅ Version 0.1.0 | [Ubuntu, Debian, Mint](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-linux.deb) · [AppImage](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-linux.AppImage) |
+| <img src="pictures/windows.svg" alt="" width="48"><br>**Windows** | Windows 10 and 11, 64-bit | ✅ Version 0.1.1 | [Download](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.1/KivPlay-0.1.1-windows.exe) |
+| <img src="pictures/mac.svg" alt="" width="48"><br>**Mac** | macOS 13 and newer, Apple and Intel chips | ✅ Version 0.1.1 | [Apple chip](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.1/KivPlay-0.1.1-mac-apple-silicon.zip) · [Intel chip](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.1/KivPlay-0.1.1-mac-intel.zip) |
+| <img src="pictures/linux.svg" alt="" width="48"><br>**Linux** | 64-bit Intel and AMD computers | ✅ Version 0.1.1 | [Ubuntu, Debian, Mint](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.1/KivPlay-0.1.1-linux.deb) · [AppImage](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.1/KivPlay-0.1.1-linux.AppImage) |
 | <img src="pictures/android.svg" alt="" width="48"><br>**Android** | Phones and tablets | 🕒 Coming soon | Google Play |
 | <img src="pictures/iphone.svg" alt="" width="48"><br>**iPhone and iPad** | iOS and iPadOS | 🕒 Coming soon | Not available yet |
 
@@ -103,6 +103,7 @@ Console  →  HDMI cable  →  USB HDMI adapter  →  Your computer
 * Stick dead zone, stick precision, mouse speed and inverted look
 * DualSense trigger resistance and light from PS5 games, with a USB cable
 * Aim by moving the DualSense, with a USB cable
+* On Linux, the DualSense extras come with the .deb. With the AppImage, KivPlay shows you one command to allow them
 * Shows you the controls when a game starts, and every page works with a controller
 
 <img src="pictures/computer-keyboard.jpg" alt="Play your consoles with your keyboard or controller" width="100%">
@@ -141,7 +142,7 @@ You can install KivPlay for free and look around. A licence key unlocks it for p
 
 For 64-bit Windows 10 and 11.
 
-1. Download **[KivPlay for Windows](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-windows.exe)** and open the file.
+1. Download **[KivPlay for Windows](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.1/KivPlay-0.1.1-windows.exe)** and open the file.
 2. Windows may say that it protected your PC, because KivPlay is new and not signed by a company that Windows knows. Choose **More info**, then **Run anyway**.
 3. Open KivPlay and type your licence key.
 
@@ -149,7 +150,7 @@ For 64-bit Windows 10 and 11.
 
 For macOS 13 and newer. The Apple menu, then **About This Mac**, shows which chip you have.
 
-1. Download **[KivPlay for Apple chips](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-mac-apple-silicon.zip)** (M1 or newer) or **[KivPlay for Intel chips](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-mac-intel.zip)**.
+1. Download **[KivPlay for Apple chips](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.1/KivPlay-0.1.1-mac-apple-silicon.zip)** (M1 or newer) or **[KivPlay for Intel chips](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.1/KivPlay-0.1.1-mac-intel.zip)**.
 2. Open the file and move KivPlay to your Applications folder.
 3. Open KivPlay. The Mac may refuse, because the app is not registered with Apple. Then go to **System Settings → Privacy & Security**, scroll down and choose **Open Anyway**.
 4. Type your licence key.
@@ -158,13 +159,13 @@ For macOS 13 and newer. The Apple menu, then **About This Mac**, shows which chi
 
 For 64-bit Intel and AMD computers.
 
-**Ubuntu, Debian and Mint:** download the **[package](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-linux.deb)**, then run this in the folder where you saved it:
+**Ubuntu, Debian and Mint:** download the **[package](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.1/KivPlay-0.1.1-linux.deb)**, then run this in the folder where you saved it:
 
 ```bash
-sudo apt install ./KivPlay-0.1.0-linux.deb
+sudo apt install ./KivPlay-0.1.1-linux.deb
 ```
 
-**Other Linux:** download the **[AppImage](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-linux.AppImage)**, right-click it, open its properties and allow it to run as a program. Then open it.
+**Other Linux:** download the **[AppImage](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.1/KivPlay-0.1.1-linux.AppImage)**, right-click it, open its properties and allow it to run as a program. Then open it.
 
 Open KivPlay and type your licence key.
 
@@ -223,16 +224,16 @@ Something else? Read the [help page](https://kivplay.pages.dev/support/) or writ
 Download KivPlay only from this page or from the official website. These SHA-256 numbers show whether a file is the original one:
 
 ```
-c653f57c20330ee892442ec769a766654e68ac0ddf44c8fafb950d2c045bef56  KivPlay-0.1.0-linux.AppImage
-74ee540254858b6a14021458b59c78c63802526d71457188dd6ffef31c89ad80  KivPlay-0.1.0-linux.deb
-f420c3922dd244ca40d6ca13a1efb5745d87a184d64a4f1cea706355424ed907  KivPlay-0.1.0-mac-apple-silicon.zip
-240ab3f19560ef4b0705d3b065e8d3396a1082e0bdf22bed5c1b7d905909dfbd  KivPlay-0.1.0-mac-intel.zip
-2d631acf3446a14b018ce92f06295681f2eeb4a1c97751099190cd18064c2497  KivPlay-0.1.0-windows.exe
+457f9752b0c61756dafc5e5ac250013b37c06fcde430fa19fa0d2938fb0fea56  KivPlay-0.1.1-linux.AppImage
+e80a26a3f69f342be4f2804b98701fe9cb3e365382bce96c83395496a570ac74  KivPlay-0.1.1-linux.deb
+074dc7da6dfd53180d4f5bb121f59a714c7457ec0893f99642eecaff068b2763  KivPlay-0.1.1-mac-apple-silicon.zip
+8ebe305cfbd974bd0b6035a01ea156a0f0595002fa656be63b34604ccb940d7c  KivPlay-0.1.1-mac-intel.zip
+2205c4a89f1a30b19ddd8ae9f019d27e0e0d54144f39353ca8760fb996c15f47  KivPlay-0.1.1-windows.exe
 ```
 
 | System | Command |
 |---|---|
-| Windows | `certutil -hashfile KivPlay-0.1.0-windows.exe SHA256` |
+| Windows | `certutil -hashfile KivPlay-0.1.1-windows.exe SHA256` |
 | Mac | `shasum -a 256` followed by the file name |
 | Linux | `sha256sum` followed by the file name |
 
