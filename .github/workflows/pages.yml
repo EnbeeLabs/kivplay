@@ -1,0 +1,63 @@
+# Opens every page of KivPlay on a new Windows computer with real mouse clicks and keeps a picture of each.
+# With the secret KIVPLAY_TEST_CODE it also unlocks the app and opens the pages behind the licence.
+name: Check pages
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: Release, default: v0.1.0, required: true }
+permissions: { contents: write }
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults: { run: { shell: powershell } }
+    steps:
+      - run: gh release download "${{ inputs.tag }}" -p '*windows.exe'
+      - name: Install and open every page
+        env: { CODE: '${{ secrets.KIVPLAY_TEST_CODE }}' }
+        run: |
+          $ErrorActionPreference = 'Stop'; New-Item -ItemType Directory shots | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing, UIAutomationClient, UIAutomationTypes
+          Add-Type 'using System; using System.Runtime.InteropServices; public class M { [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y); [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint x, uint y, int d, IntPtr e); [DllImport("user32.dll")] public static extern bool SetProcessDPIAware(); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int n); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h); }'
+          [M]::SetProcessDPIAware() | Out-Null
+          $AE = [System.Windows.Automation.AutomationElement]; $TS = [System.Windows.Automation.TreeScope]; $CT = [System.Windows.Automation.ControlType]; $script:n = 0
+          function Picture($name) { $script:n++; $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height; $g = [System.Drawing.Graphics]::FromImage($i); $g.CopyFromScreen(0, 0, 0, 0, $i.Size); $i.Save("$PWD\shots\$('{0:d2}' -f $script:n)-$name.png") }
+          function All { @($script:win.FindAll($TS::Descendants, [System.Windows.Automation.Condition]::TrueCondition)) }
+          function Names { (All | Where-Object { $_.Current.Name -and $_.Current.ControlType -ne $CT::Pane } | ForEach-Object { "[$($_.Current.ControlType.ProgrammaticName -replace 'ControlType.')] $($_.Current.Name)" }) -join ' | ' }
+          function Button($name, $nth = 0) { for ($t = 0; $t -lt 10; $t++) { $f = @(All | Where-Object { $_.Current.ControlType -eq $CT::Button -and $_.Current.Name -eq $name }); if ($f.Count -gt $nth) { return $f[$nth] }; Start-Sleep 1 }; return $null }
+          function Click($name, $nth = 0) {
+            $e = Button $name $nth; if (-not $e) { Picture "missing"; throw "no button '$name'. On the page: $(Names)" }
+            try { $e.GetCurrentPattern([System.Windows.Automation.ScrollItemPattern]::Pattern).ScrollIntoView(); Start-Sleep 1 } catch {}
+            $r = $e.Current.BoundingRectangle; [M]::SetCursorPos([int]($r.X + $r.Width / 2), [int]($r.Y + $r.Height / 2)) | Out-Null; Start-Sleep -Milliseconds 300
+            [M]::mouse_event(2, 0, 0, 0, [IntPtr]::Zero); [M]::mouse_event(4, 0, 0, 0, [IntPtr]::Zero); Start-Sleep 2; [M]::SetCursorPos(2, 2) | Out-Null
+          }
+          function Page($name) { Start-Sleep 1; Picture $name; "== $name"; Names }
+          $p = Start-Process (Get-Item *windows.exe) -ArgumentList '/S' -PassThru -Wait; $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs", $env:ProgramFiles -Recurse -Filter KivPlay.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          Start-Process $exe.FullName; $h = 0; for ($t = 0; $t -lt 60 -and -not $h; $t++) { Start-Sleep 1; $h = (Get-Process KivPlay -ErrorAction SilentlyContinue | Where-Object MainWindowTitle | Select-Object -First 1).MainWindowHandle }
+          "window after $t s"; [M]::ShowWindow($h, 3) | Out-Null; [M]::SetForegroundWindow($h) | Out-Null; $script:win = $AE::FromHandle($h); $null = Names; Start-Sleep 8
+          Page 'start'
+          if ($env:CODE) {
+            Click 'I have a test code'; $e = All | Where-Object { $_.Current.ControlType -eq $CT::Edit } | Select-Object -Last 1
+            if (-not $e) { throw "no field. $(Names)" }; $e.SetFocus(); Start-Sleep 1; [System.Windows.Forms.SendKeys]::SendWait($env:CODE); Start-Sleep 1; Click 'Use it'; Start-Sleep 10; Page 'unlocked'
+            foreach ($i in 0, 1) { Click 'Pair' $i; Page "pair-$i"; Click 'Back' }
+            Click 'Sign in'; Page 'xbox'; Click 'Back'
+            Click 'Open'; Start-Sleep 3; Page 'hdmi'; [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 2; Page 'hdmi-menu'
+            if (Button 'Back') { Click 'Back' } elseif (Button 'Stop playing') { Click 'Stop playing' }
+            Click 'Settings'; foreach ($s in 'Picture', 'Screen', 'Controller', 'Buttons', 'Keyboard', 'Sound', 'About') { Click $s; Page "settings-$($s.ToLower())" }; Click 'Back'
+            Click 'How to play'; Page 'how-to-play'; Click 'Close'
+          }
+          if ($env:CODE) { Click 'Learn' } else { Click 'See how it works first' }; Page 'learn'
+          foreach ($i in 0..5) { Click 'Start the lesson' $i; Page "lesson-$i"; Click 'Back'; if (-not (Button 'Start the lesson')) { Click 'Back' } }
+          if (-not (Get-Process KivPlay -ErrorAction SilentlyContinue)) { throw 'the app stopped' }; "all $script:n pages opened"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: pages-windows, path: shots }
+      - name: Keep the pictures in their own branch
+        if: always()
+        shell: bash
+        run: |
+          mkdir out && cp shots/*.png out/ && cd out && git init -q -b test-pictures && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add . && git commit -qm 'Pictures of the last test' && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GH_REPO.git" test-pictures
