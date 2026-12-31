@@ -14,7 +14,9 @@ Play your own PS5, PS4, Xbox, Nintendo Switch, retro and other HDMI consoles on 
 
 <img src="pictures/windows.svg" alt="Windows" width="44" align="center"> <img src="pictures/mac.svg" alt="Mac" width="44" align="center"> <img src="pictures/linux.svg" alt="Linux" width="44" align="center"> <img src="pictures/android.svg" alt="Android, coming soon" width="44" align="center"> <img src="pictures/iphone.svg" alt="iPhone and iPad, coming soon" width="44" align="center">
 
-**$9.99 for computers, paid once.** No subscription and no ads.
+**Computers: $9.99**, paid once<br>**Android: $5.99**, paid once, coming soon to Google Play<br>**iPhone and iPad:** coming soon
+
+No subscription and no ads.
 
 [Apps](#all-the-apps) · [Consoles](#consoles-and-connections) · [Features](#features) · [Install](#install) · [Connect](#connect-your-console) · [Phones](#phone-and-tablet-apps-coming-soon) · [Price](#price) · [Questions](#questions)
 
