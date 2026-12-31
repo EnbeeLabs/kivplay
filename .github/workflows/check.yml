@@ -1,0 +1,83 @@
+# Installs and starts the finished downloads on real Windows and Mac computers and keeps pictures of the window.
+name: Check downloads
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: Release, default: v0.1.0, required: true }
+permissions: { contents: write } # drafts can only be read with this
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - run: gh release download "${{ inputs.tag }}" -p '*windows.exe' -p SHA256SUMS
+      - name: Whole file
+        run: |
+          $f = Get-Item *windows.exe; $h = (Get-FileHash $f -Algorithm SHA256).Hash.ToLower()
+          if (-not (Select-String -Path SHA256SUMS -Pattern "$h\s+\*?$($f.Name)" -Quiet)) { throw 'wrong checksum' }
+      - name: Install, start, install over it, start again, remove
+        run: |
+          New-Item -ItemType Directory shots | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Picture($n) { $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height; $g = [System.Drawing.Graphics]::FromImage($i); $g.CopyFromScreen(0, 0, 0, 0, $i.Size); $i.Save("$PWD\shots\$n.png") }
+          function Install { $p = Start-Process (Get-Item *windows.exe) -ArgumentList '/S' -PassThru; if (-not $p.WaitForExit(180000)) { throw 'the installer did not finish' }; if ($p.ExitCode) { throw "installer: $($p.ExitCode)" } }
+          function Find { Get-ChildItem "$env:LOCALAPPDATA\Programs", $env:ProgramFiles -Recurse -Filter KivPlay.exe -ErrorAction SilentlyContinue | Select-Object -First 1 }
+          function Check($n) {
+            Start-Process (Find).FullName; Start-Sleep 30; Picture $n
+            $w = Get-Process KivPlay -ErrorAction SilentlyContinue; $j = Get-Process java -ErrorAction SilentlyContinue | Where-Object { $_.Path -like '*KivPlay*' }
+            "windows: $($w.Count), titles: $(($w | Where-Object MainWindowTitle).MainWindowTitle), engine: $(@($j).Count)"
+            if (-not $w) { throw 'the app is not running' }; if (-not ($w | Where-Object MainWindowTitle)) { throw 'no window' }; if (-not $j) { throw 'the engine is not running' }
+            $w | Where-Object MainWindowTitle | ForEach-Object { $_.CloseMainWindow() | Out-Null }; Start-Sleep 6
+            if (Get-Process KivPlay -ErrorAction SilentlyContinue) { throw 'the app did not close' }
+            if (Get-Process java -ErrorAction SilentlyContinue | Where-Object { $_.Path -like '*KivPlay*' }) { throw 'the engine kept running' }
+          }
+          Install; $exe = Find; if (-not $exe) { throw 'KivPlay.exe not found' }; "installed in $($exe.DirectoryName)"; Check first
+          $key = Get-ChildItem $env:APPDATA -Recurse -Filter key -ErrorAction SilentlyContinue | Where-Object FullName -like '*kivplay*data*' | Select-Object -First 1
+          if (-not $key) { throw 'nothing was saved' }; $before = (Get-FileHash $key.FullName).Hash
+          Install; Check second
+          if ((Get-FileHash $key.FullName).Hash -ne $before) { throw 'installing over it lost the saved data' }
+          $u = Get-ChildItem $exe.DirectoryName -Filter 'Uninstall*.exe' | Select-Object -First 1
+          Start-Process $u.FullName -ArgumentList '/S' -Wait; Start-Sleep 12
+          if (Test-Path $exe.FullName) { throw 'the app was not removed' }; 'all good'
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: pictures-windows, path: shots }
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, file: mac-apple-silicon }
+          - { os: macos-15-intel, file: mac-intel }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - run: gh release download "${{ inputs.tag }}" -p '*${{ matrix.file }}.zip' -p SHA256SUMS
+      - name: Whole file and signature
+        run: |
+          grep "${{ matrix.file }}.zip" SHA256SUMS | shasum -a 256 -c -
+          sudo ditto -xk *.zip /Applications && sudo chown -R "$USER" /Applications/KivPlay.app
+          codesign --verify --deep --strict --verbose=2 /Applications/KivPlay.app
+          file /Applications/KivPlay.app/Contents/MacOS/KivPlay /Applications/KivPlay.app/Contents/Resources/runtime/bin/java
+      - name: Start twice
+        run: |
+          mkdir shots
+          check() {
+            open /Applications/KivPlay.app; sleep 35; screencapture -x "shots/$1.png" || true
+            pgrep -fl 'KivPlay.app/Contents' | cut -c1-160
+            pgrep -f 'KivPlay.app/Contents/MacOS/KivPlay' >/dev/null || { echo 'the app is not running'; exit 1; }
+            pgrep -f 'Helper \(Renderer\)' >/dev/null || { echo 'no window'; exit 1; }
+            pgrep -f 'KivPlay.app/Contents/Resources/runtime' >/dev/null || { echo 'the engine is not running'; exit 1; }
+            pkill -TERM -f 'KivPlay.app/Contents/MacOS/KivPlay'; sleep 6
+            if pgrep -f 'KivPlay.app/Contents/Resources/runtime' >/dev/null; then echo 'the engine kept running'; exit 1; fi
+          }
+          check first; check second; echo 'all good'
+      - if: failure()
+        run: ls -t ~/Library/Logs/DiagnosticReports | head; f=$(ls -t ~/Library/Logs/DiagnosticReports/*KivPlay* 2>/dev/null | head -1); [ -n "$f" ] && head -c 6000 "$f" || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "pictures-${{ matrix.file }}", path: shots }
