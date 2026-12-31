@@ -1,3 +1,5 @@
+<img src="logo.png" alt="KivPlay logo" width="120">
+
 # KivPlay downloads
 
 KivPlay plays your own PS5, PS4 or Xbox on your computer.
