@@ -18,29 +18,29 @@ Play your own PS5, PS4, Xbox, Nintendo Switch, retro and other HDMI consoles on 
 
 [Apps](#all-the-apps) · [Consoles](#consoles-and-connections) · [Features](#features) · [Install](#install) · [Connect](#connect-your-console) · [Phones](#phone-and-tablet-apps-coming-soon) · [Price](#price) · [Questions](#questions)
 
-<img src="pictures/kivplay.jpg" alt="KivPlay" width="100%">
+<img src="pictures/computer-consoles.jpg" alt="All your consoles. One app." width="100%">
 
 </div>
 
 ## All the apps
 
-| | App | Works on | Status | Where to get it |
-|:-:|---|---|---|---|
-| <img src="pictures/windows.svg" alt="Windows" width="40" align="center"> | **Windows** | Windows 10 and 11, 64-bit | ✅ Version 0.1.0 | [Download](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-windows.exe) |
-| <img src="pictures/mac.svg" alt="Mac" width="40" align="center"> | **Mac** | macOS 13 and newer, Apple and Intel chips | ✅ Version 0.1.0 | [Apple chip](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-mac-apple-silicon.zip) · [Intel chip](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-mac-intel.zip) |
-| <img src="pictures/linux.svg" alt="Linux" width="40" align="center"> | **Linux** | 64-bit Intel and AMD computers | ✅ Version 0.1.0 | [Ubuntu, Debian, Mint](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-linux.deb) · [AppImage](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-linux.AppImage) |
-| <img src="pictures/android.svg" alt="Android" width="40" align="center"> | **Android** | Phones and tablets | 🕒 Coming soon | Google Play |
-| <img src="pictures/iphone.svg" alt="iPhone and iPad" width="40" align="center"> | **iPhone and iPad** | iOS and iPadOS | 🕒 Coming soon | Not available yet |
+| App | Works on | Status | Where to get it |
+|:-:|---|---|---|
+| <img src="pictures/windows.svg" alt="" width="48"><br>**Windows** | Windows 10 and 11, 64-bit | ✅ Version 0.1.0 | [Download](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-windows.exe) |
+| <img src="pictures/mac.svg" alt="" width="48"><br>**Mac** | macOS 13 and newer, Apple and Intel chips | ✅ Version 0.1.0 | [Apple chip](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-mac-apple-silicon.zip) · [Intel chip](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-mac-intel.zip) |
+| <img src="pictures/linux.svg" alt="" width="48"><br>**Linux** | 64-bit Intel and AMD computers | ✅ Version 0.1.0 | [Ubuntu, Debian, Mint](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-linux.deb) · [AppImage](https://github.com/EnbeeLabs/kivplay/releases/download/v0.1.0/KivPlay-0.1.0-linux.AppImage) |
+| <img src="pictures/android.svg" alt="" width="48"><br>**Android** | Phones and tablets | 🕒 Coming soon | Google Play |
+| <img src="pictures/iphone.svg" alt="" width="48"><br>**iPhone and iPad** | iOS and iPadOS | 🕒 Coming soon | Not available yet |
 
 ## Consoles and connections
 
-| | Console | Models | At home | Away from home | How it connects | Guide |
-|:-:|---|---|---|---|---|---|
-| <img src="pictures/ps5.svg" alt="PS5" width="48" align="center"> | **PlayStation 5** | All PS5 models | ✅ Yes | ✅ Yes, after a one-time setup at home | Wi-Fi or network cable, and the internet | [Steps](https://kivplay.pages.dev/guides/ps5/) |
-| <img src="pictures/ps4.svg" alt="PS4" width="48" align="center"> | **PlayStation 4** | PS4, PS4 Slim, PS4 Pro | ✅ Yes | ✅ Yes, after a one-time setup at home | Wi-Fi or network cable, and the internet | [Steps](https://kivplay.pages.dev/guides/ps4/) |
-| <img src="pictures/xbox.svg" alt="Xbox" width="48" align="center"> | **Xbox** | Xbox One, Series S, Series X | ✅ Yes | ✅ Yes, after you sign in | Wi-Fi or network cable, and the internet | [Steps](https://kivplay.pages.dev/guides/xbox/) |
-| <img src="pictures/switch.svg" alt="Nintendo Switch" width="48" align="center"> | **Nintendo Switch** | Switch and Switch 2, with the dock | ✅ By cable | ❌ No | USB HDMI adapter | [Steps](https://kivplay.pages.dev/guides/switch/) |
-| <img src="pictures/other.svg" alt="Other consoles" width="48" align="center"> | **Other consoles** | Xbox 360, retro and mini consoles, and others with an HDMI output | ✅ By cable | ❌ No | USB HDMI adapter | [Steps](https://kivplay.pages.dev/guides/other-consoles/) |
+| Console | At home | Away from home | How it connects |
+|:-:|---|---|---|
+| <img src="pictures/ps5.svg" alt="" width="60"><br>**PlayStation 5**<br>All PS5 models<br>[Steps with pictures](https://kivplay.pages.dev/guides/ps5/) | ✅ Yes | ✅ Yes, after a one-time setup at home | Wi-Fi or network cable, and the internet |
+| <img src="pictures/ps4.svg" alt="" width="60"><br>**PlayStation 4**<br>PS4, PS4 Slim, PS4 Pro<br>[Steps with pictures](https://kivplay.pages.dev/guides/ps4/) | ✅ Yes | ✅ Yes, after a one-time setup at home | Wi-Fi or network cable, and the internet |
+| <img src="pictures/xbox.svg" alt="" width="60"><br>**Xbox**<br>Xbox One, Series S, Series X<br>[Steps with pictures](https://kivplay.pages.dev/guides/xbox/) | ✅ Yes | ✅ Yes, after you sign in | Wi-Fi or network cable, and the internet |
+| <img src="pictures/switch.svg" alt="" width="60"><br>**Nintendo Switch**<br>Switch and Switch 2, with the dock<br>[Steps with pictures](https://kivplay.pages.dev/guides/switch/) | ✅ By cable | ❌ No | USB HDMI adapter |
+| <img src="pictures/other.svg" alt="" width="60"><br>**Other consoles**<br>Xbox 360, retro and mini consoles, and others with an HDMI output<br>[Steps with pictures](https://kivplay.pages.dev/guides/other-consoles/) | ✅ By cable | ❌ No | USB HDMI adapter |
 
 ### The three ways to connect
 
@@ -56,7 +56,7 @@ Console  →  Router  →  Your computer
 Console at home  →  Internet  →  Your computer
 ```
 
-**3. By cable (Switch and every other console with HDMI).** You need a USB video capture adapter with an HDMI input, sold by other shops. A normal HDMI cable or a USB-C to HDMI cable does not work. You sit next to the console and play with its own controller, and your computer is the screen.
+**3. By cable (Switch and most other consoles with HDMI).** You need a USB video capture adapter with an HDMI input, sold by other shops. A normal HDMI cable or a USB-C to HDMI cable does not work. You sit next to the console and play with its own controller, and your computer is the screen.
 
 ```
 Console  →  HDMI cable  →  USB HDMI adapter  →  Your computer
@@ -78,12 +78,6 @@ Console  →  HDMI cable  →  USB HDMI adapter  →  Your computer
 </details>
 
 ## Features
-
-<div align="center">
-
-<img src="pictures/computer-play.jpg" alt="Your consoles, on your computer" width="100%">
-
-</div>
 
 ### <img src="pictures/picture.svg" alt="" width="30" align="center"> Picture
 
@@ -119,7 +113,7 @@ Console  →  HDMI cable  →  USB HDMI adapter  →  Your computer
 * Tells you what is wrong and what to change when the connection is weak
 * Adapts to your network, and can show delay, resolution and data rate while you play
 
-<img src="pictures/computer-consoles.jpg" alt="All your consoles in one app" width="100%">
+<img src="pictures/computer-play.jpg" alt="Your consoles, on your computer" width="100%">
 
 ### <img src="pictures/lessons.svg" alt="" width="30" align="center"> Lessons with pictures
 
@@ -174,11 +168,11 @@ Open KivPlay and type your licence key.
 
 ## Connect your console
 
-| | Do this once | Then |
+| Console | Do this once | Then |
 |:-:|---|---|
-| <img src="pictures/ps5.svg" alt="PS5" width="40" align="center"> <img src="pictures/ps4.svg" alt="PS4" width="40" align="center"> | Choose **Pair** in KivPlay, turn on Remote Play on the console, and type the 8-digit code from the TV | Press **Play** |
-| <img src="pictures/xbox.svg" alt="Xbox" width="40" align="center"> | Turn on *Enable remote features* on the Xbox, then choose **Sign in** in KivPlay and sign in with Microsoft | Press **Play** |
-| <img src="pictures/switch.svg" alt="Switch" width="40" align="center"> <img src="pictures/other.svg" alt="Other consoles" width="40" align="center"> | Connect the console to the USB HDMI adapter, and the adapter to your computer | Press **Open** |
+| **PS5 and PS4** | Choose **Pair** in KivPlay, turn on Remote Play on the console, and type the 8-digit code from the TV | Press **Play** |
+| **Xbox** | Turn on *Enable remote features* on the Xbox, then choose **Sign in** in KivPlay and sign in with Microsoft | Press **Play** |
+| **Switch and other consoles** | Connect the console to the USB HDMI adapter, and the adapter to your computer | Press **Open** |
 
 Nothing is installed on the console. Every step has a picture in the [guides](https://kivplay.pages.dev/guides/), and there is one for [your controller](https://kivplay.pages.dev/guides/controller/) too.
 
@@ -187,6 +181,8 @@ Nothing is installed on the console. Every step has a picture in the [guides](ht
 ### <img src="pictures/android.svg" alt="Android" width="34" align="center"> Android
 
 The same consoles on your phone or tablet, with touch buttons you can move, or a controller by Bluetooth or cable. It will be in **Google Play** for $5.99, paid once. There is nothing to download yet, and a copy from another place does not unlock.
+
+<img src="pictures/kivplay.jpg" alt="KivPlay, controller and touch" width="100%">
 
 <img src="pictures/phone-play.jpg" alt="Play right on your phone" width="100%">
 
